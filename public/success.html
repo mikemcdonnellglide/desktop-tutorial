@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful — Glide Marketing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #F5F5F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #FFF;
+      border-radius: 12px;
+      padding: 50px 40px;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .icon {
+      width: 72px;
+      height: 72px;
+      background: #E8F5E9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .icon svg { width: 36px; height: 36px; color: #28A745; }
+    h1 { color: #1A1A2E; font-size: 24px; margin-bottom: 12px; }
+    p { color: #555; font-size: 16px; line-height: 1.7; margin-bottom: 16px; }
+    .email-highlight {
+      background: #F5F5F5;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #1A1A2E;
+      font-size: 15px;
+      margin: 16px 0;
+      display: inline-block;
+    }
+    .steps {
+      text-align: left;
+      margin: 20px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .steps li {
+      padding: 8px 0 8px 32px;
+      position: relative;
+      font-size: 15px;
+      color: #555;
+    }
+    .steps li::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      background: #E94560;
+      color: #FFF;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #1A1A2E;
+      color: #FFF;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    a.btn:hover { background: #2A2A4E; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <h1>Payment Successful!</h1>
+  <p>
+    Thank you for your purchase. Your AI-powered content brief is being generated right now.
+  </p>
+  <div class="email-highlight" id="email-display">Check your inbox shortly</div>
+  <p>Here's what happens next:</p>
+  <ol class="steps">
+    <li data-step="1">Our AI analyses your business, competitors, and market</li>
+    <li data-step="2">A comprehensive content brief is generated</li>
+    <li data-step="3">The brief is formatted as a professional Word document</li>
+    <li data-step="4">It's emailed to you — usually within 2-5 minutes</li>
+  </ol>
+  <a class="btn" href="https://glidemarketing.co.uk">Back to Glide Marketing</a>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get('session_id');
+
+  if (sessionId) {
+    fetch(`${window.CBG_API_URL || ''}/api/session/${sessionId}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data.email) {
+          document.getElementById('email-display').textContent =
+            `Brief will be sent to: ${data.email}`;
+        }
+      })
+      .catch(() => {});
+  }
+</script>
+
+</body>
+</html>
